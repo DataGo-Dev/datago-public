@@ -1,12 +1,14 @@
-# 01. Nitzap Headless: visão geral
+# 08. Nitzap Headless: visão geral
 
 O Nitzap Headless é o Nitzap no navegador, fora do Salesforce. Nele o atendente conversa com os clientes pelo WhatsApp, acompanha os atendimentos e consulta os cadastros, de qualquer computador ou celular com internet. Este guia mostra como acessar, como instalar como aplicativo e o que há em cada item do menu.
 
 ## Como acessar
 
 1. Abra **https://headless.datago.com.br** no navegador.
-2. Você é levado à tela de login. Depois de entrar, volta direto para o Nitzap.
+2. Entre com o e-mail e a senha do portal Doctor. Depois de entrar, você volta direto para o Nitzap.
 3. Na próxima visita, o Nitzap restaura a sua sessão sem pedir login de novo.
+
+O passo a passo do primeiro acesso, e o que fazer quando ele é recusado, está no guia **07**.
 
 O Nitzap fica aberto em uma janela por vez. Se você abrir em outra janela ou aba, a anterior mostra o aviso **Nitzap aberto em outra janela**.
 
