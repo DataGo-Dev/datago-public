@@ -723,8 +723,30 @@
         const DOCS_FILE = '../docs.json';
         const DOCS_BASE_URL = new URL('../docs/', location.href);
         const GITHUB_DOC_PATTERN = /^https?:\/\/github\.com\/DataGo-Dev\/datago-public\/blob\/[^/]+\/docs\/(.+?\.md)(#.*)?$/i;
-        const PAGE_TITLE = document.title;
-        const PAGE_LEAD = 'Guias de configuração e referência técnica do Nitzap para o seu Salesforce.';
+        const HEADLESS_GROUP = 'Nitzap-Headless';
+        const PRODUCTS = {
+            salesforce: {
+                pageTitle: 'Documentação do Nitzap',
+                heading: 'Documentação',
+                lead: 'Guias de configuração e referência técnica do Nitzap para o seu Salesforce.',
+                placeholder: 'Buscar: template, Apex, bot',
+                showGroups: true,
+                search: '',
+                includes: doc => doc.group !== HEADLESS_GROUP,
+            },
+            headless: {
+                pageTitle: 'Nitzap Headless',
+                heading: 'Nitzap Headless',
+                lead: 'Guias do Nitzap Headless, o Nitzap no navegador, fora do Salesforce.',
+                placeholder: 'Buscar no Nitzap Headless',
+                showGroups: false,
+                search: '?produto=headless',
+                includes: doc => doc.group === HEADLESS_GROUP,
+            },
+        };
+        const PRODUCT = new URLSearchParams(location.search).get('produto') === 'headless' ? PRODUCTS.headless : PRODUCTS.salesforce;
+        const PAGE_TITLE = PRODUCT.pageTitle;
+        const PAGE_LEAD = PRODUCT.lead;
         const WIDE_SCREEN = window.matchMedia('(min-width: 1180px)');
         const WRAPPER_CLASS_BY_TAG = { table: 'table-scroll', pre: 'code-block' };
         const COPY_CODE_BUTTON = '<button class="code-copy" type="button" data-copy-code data-label="Copiar" data-done="Copiado">Copiar</button>';
@@ -740,6 +762,7 @@
         const searchInput = document.getElementById('search');
 
         let docsBySlug = new Map();
+        let otherProductHrefBySlug = new Map();
         let currentSlug = null;
         let activeSectionId = null;
 
@@ -793,6 +816,10 @@
                 const slug = docSlugFromHref(href, doc);
                 if (slug && docsBySlug.has(slug)) {
                     link.href = '#' + slug;
+                    return;
+                }
+                if (slug && otherProductHrefBySlug.has(slug)) {
+                    link.href = otherProductHrefBySlug.get(slug);
                     return;
                 }
                 if (/^https?:/i.test(href)) {
@@ -875,10 +902,10 @@
         function docHeadHtml(doc) {
             const title = escapeHtml(doc.title);
             const groupName = humanize(doc.group);
-            const groupCrumb = doc.group ? `<span>${escapeHtml(groupName)}</span>` : '';
+            const groupCrumb = doc.group && PRODUCT.showGroups ? `<span>${escapeHtml(groupName)}</span>` : '';
             return `
                 <nav class="breadcrumb" aria-label="Trilha">
-                    <a href="#">Documentação</a>${groupCrumb}<span>${title}</span>
+                    <a href="#">${escapeHtml(PRODUCT.heading)}</a>${groupCrumb}<span>${title}</span>
                 </nav>
                 <h1 class="doc-title">${title}</h1>
                 <p class="doc-date">Atualizado em ${formatDate(doc.updatedAt)}</p>
@@ -920,7 +947,7 @@
         function buildNav(docs) {
             let lastGroup = null;
             docs.forEach(doc => {
-                const startsGroup = doc.group && doc.group !== lastGroup;
+                const startsGroup = PRODUCT.showGroups && doc.group && doc.group !== lastGroup;
                 if (startsGroup) {
                     const groupName = humanize(doc.group);
                     docsNav.insertAdjacentHTML('beforeend', `<div class="nav-group">${escapeHtml(groupName)}</div>`);
@@ -1031,7 +1058,7 @@
             const cards = document.createElement('div');
             cards.className = 'cards';
             docsBySlug.forEach(doc => cards.appendChild(buildCard(doc)));
-            content.innerHTML = `<h1 class="doc-title">Documentação</h1><p class="lead">${PAGE_LEAD}</p>`;
+            content.innerHTML = `<h1 class="doc-title">${escapeHtml(PRODUCT.heading)}</h1><p class="lead">${PAGE_LEAD}</p>`;
             content.appendChild(cards);
             updateNav(null);
             clearToc();
@@ -1105,7 +1132,7 @@
             const isReadingDoc = currentSlug !== null;
             const hasQuery = searchInput.value.trim() !== '';
             if (isReadingDoc && hasQuery) {
-                history.replaceState(null, '', location.pathname);
+                history.replaceState(null, '', location.pathname + location.search);
                 renderHome();
                 return;
             }
@@ -1122,7 +1149,7 @@
         }
 
         function copyLink(button) {
-            const url = location.origin + location.pathname + '#' + button.dataset.copyLink;
+            const url = location.origin + location.pathname + location.search + '#' + button.dataset.copyLink;
             navigator.clipboard.writeText(url).then(() => flashCopied(button));
         }
 
@@ -1138,17 +1165,33 @@
             if (codeButton) copyCode(codeButton);
         }
 
+        function hrefInOtherProduct(doc) {
+            const product = PRODUCTS.headless.includes(doc) ? PRODUCTS.headless : PRODUCTS.salesforce;
+            return 'docs.html' + product.search + '#' + doc.slug;
+        }
+
+        function applyProduct() {
+            document.title = PAGE_TITLE;
+            docsNav.querySelector('.nav-title').textContent = PRODUCT.heading;
+            searchInput.placeholder = PRODUCT.placeholder;
+            searchInput.setAttribute('aria-label', 'Buscar em ' + PRODUCT.heading);
+        }
+
         async function init() {
+            applyProduct();
             WIDE_SCREEN.addEventListener('change', syncTocDisclosure);
             syncTocDisclosure();
 
-            let docs;
+            let allDocs;
             try {
-                docs = await loadDocs();
+                allDocs = await loadDocs();
             } catch (error) {
                 renderState('Não foi possível carregar a documentação agora. Veja as <a href="https://github.com/DataGo-Dev/datago-public/tree/main/docs" target="_blank" rel="noopener">fontes no GitHub</a> ou tente de novo em instantes.');
                 return;
             }
+
+            const docs = allDocs.filter(PRODUCT.includes);
+            otherProductHrefBySlug = new Map(allDocs.filter(doc => !PRODUCT.includes(doc)).map(doc => [doc.slug, hrefInOtherProduct(doc)]));
 
             if (docs.length === 0) {
                 renderState('Ainda não há documentos publicados.');

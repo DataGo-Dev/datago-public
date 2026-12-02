@@ -36,4 +36,4 @@ No seu avatar, no fim do menu, ficam o perfil e as preferências: **Perfil**, **
 
 ## Atendimentos criados no Salesforce
 
-Os atendimentos criados no Salesforce não aparecem no Nitzap Headless. Eles continuam sendo tratados no Nitzap dentro do Salesforce, como mostra o guia [Nitzap Omni](#nitzap/omni).
+Os atendimentos criados no Salesforce não aparecem no Nitzap Headless. Eles continuam sendo tratados no Nitzap dentro do Salesforce, como mostra o guia [Nitzap Omni](../nitzap/omni.md).

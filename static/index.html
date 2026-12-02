@@ -103,7 +103,7 @@
         .hub {
             flex: 1;
             width: 100%;
-            max-width: 920px;
+            max-width: 1080px;
             margin: 0 auto;
             padding: 72px 24px 64px;
         }
@@ -125,7 +125,7 @@
 
         .choices {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
             margin-top: 40px;
         }
@@ -210,6 +210,10 @@
             font-size: 13px;
         }
 
+        @media (min-width: 700px) and (max-width: 979px) {
+            .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
         @media (max-width: 699px) {
             .topbar-inner { padding: 0 16px; }
             .hub { padding: 40px 16px 48px; }
@@ -235,7 +239,7 @@
 
     <main class="hub">
         <h1 class="hub-title">O que você procura?</h1>
-        <p class="lead">Escolha entre os guias do Nitzap e o histórico do que mudou em cada versão.</p>
+        <p class="lead">Escolha entre os guias do Nitzap no Salesforce, os do Nitzap Headless e o histórico do que mudou em cada versão.</p>
 
         <div class="choices">
             <a class="choice" href="docs.html">
@@ -246,6 +250,17 @@
                 <p>Guias de configuração e referência técnica do Nitzap para o seu Salesforce: bot, API Apex, usuário integrador e webhooks.</p>
                 <span class="choice-foot">
                     <span class="choice-meta" id="docs-meta"></span>
+                    <span class="choice-open">Abrir →</span>
+                </span>
+            </a>
+            <a class="choice" href="docs.html?produto=headless">
+                <span class="choice-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 9h20"></path><path d="M6 6.5h.01M9 6.5h.01"></path></svg>
+                </span>
+                <h2>Nitzap Headless</h2>
+                <p>Guias do Nitzap no navegador, fora do Salesforce: como acessar, instalar como aplicativo e usar o menu principal.</p>
+                <span class="choice-foot">
+                    <span class="choice-meta" id="headless-meta"></span>
                     <span class="choice-open">Abrir →</span>
                 </span>
             </a>
@@ -271,7 +286,10 @@
         const DOCS_FILE = '../docs.json';
         const RELEASES_FILE = '../releases.json';
 
+        const HEADLESS_GROUP = 'Nitzap-Headless';
+
         const docsMeta = document.getElementById('docs-meta');
+        const headlessMeta = document.getElementById('headless-meta');
         const releasesMeta = document.getElementById('releases-meta');
 
         async function loadJson(file) {
@@ -289,10 +307,15 @@
             return (tag || '').replace(/^v\.?/i, '').trim();
         }
 
+        function countLabel(total) {
+            return `${total} ${total === 1 ? 'documento' : 'documentos'}`;
+        }
+
         async function showDocsCount() {
             const docs = await loadJson(DOCS_FILE);
-            const label = docs.length === 1 ? 'documento' : 'documentos';
-            docsMeta.textContent = `${docs.length} ${label}`;
+            const headless = docs.filter(doc => doc.group === HEADLESS_GROUP).length;
+            docsMeta.textContent = countLabel(docs.length - headless);
+            headlessMeta.textContent = countLabel(headless);
         }
 
         async function showLatestVersion() {
