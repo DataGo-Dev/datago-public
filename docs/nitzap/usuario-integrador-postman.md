@@ -1,4 +1,4 @@
-# Usuário integrador: usando a API do Nitzap no Postman
+# 15. Usuário integrador: usando a API do Nitzap no Postman
 
 O usuário integrador é a credencial do seu sistema na API do Nitzap. Com ele, o seu ERP, site ou automação envia e lê mensagens por qualquer número de WhatsApp conectado à organização, sem depender do login de uma pessoa. Este guia mostra como criar a credencial e fazer as primeiras chamadas pela collection do Postman.
 
