@@ -55,7 +55,7 @@ Ou libere IPS do Nitzap
 Também deve adicionar o usuário que irá executar em Politicas OAuth
 <img width="673" height="506" alt="Screenshot 2026-08-27 at 09 30 55" src="https://github.com/user-attachments/assets/8257e3ff-d507-4a9f-9031-1b58cd79a642" />
 
-Esse usuário de execução precisa do conjunto de permissões **Nitzap 2.0** (`Nitzap_20`): é com ele que o Nitzap lê e conclui as tarefas de atendimento pela API do pacote.
+Esse usuário de execução precisa de permissão para chamar a API do pacote: é com ele que o Nitzap conclui as tarefas de atendimento. Qual conjunto de permissões atribuir está em [Permissões que só você pode liberar](#connect_einstein_bot/permissoes-que-so-voce-pode-liberar).
 
 Se você ainda não configurou um usuário integração na sua organização consulte:
 
@@ -166,12 +166,12 @@ Para reagir a esse fechamento, por exemplo encerrar o Caso vinculado ou disparar
 
 O usuário que o aplicativo conectado usa para executar precisa conseguir chamar a API do pacote. Isso é concedido dentro da sua organização, e nem a Datago nem o pacote conseguem fazer por você.
 
-**Se o usuário de execução tem licença Salesforce comum:** atribua a ele o conjunto de permissões **Nitzap 2.0**, que já vem no pacote. É só isso.
+**A partir da versão 1.774.0 do pacote:** atribua ao usuário de execução o conjunto de permissões **Nitzap: Servidor**, que vem no pacote. Ele libera só o que o servidor do Nitzap chama na org (o fechamento do atendimento e os [avisos no celular](#nitzap/avisos-no-celular)) e serve para qualquer licença, inclusive a **Salesforce Integration**, que é o padrão recomendado pela Salesforce para integrações. O passo a passo com imagens está em [Conjunto de permissões Nitzap: Servidor](#nitzap/avisos-no-celular/3-conjunto-de-permissoes-nitzap-servidor).
 
-**Se o usuário de execução tem licença Salesforce Integration**, que é o padrão recomendado pela Salesforce para integrações:
+**Em versões anteriores:**
 
-1. O conjunto **Nitzap 2.0** não pode ser atribuído a essa licença, porque inclui acesso a uma página Visualforce que a licença não aceita. A org recusa a atribuição com a mensagem "A licença do usuário não permite Acesso à página do Visualforce".
-2. Crie um conjunto de permissões próprio, por exemplo "Nitzap: Integração", com **apenas** o acesso à classe Apex **`NitzapServiceDeskRest`** do pacote, e atribua ao usuário. Nenhuma permissão de objeto, de campo ou licença adicional é necessária: o pacote grava o fechamento em contexto de sistema.
+- **Usuário de execução com licença Salesforce comum:** atribua a ele o conjunto de permissões **Nitzap 2.0**, que já vem no pacote.
+- **Usuário de execução com licença Salesforce Integration:** o conjunto **Nitzap 2.0** não pode ser atribuído a essa licença, porque inclui acesso a uma página Visualforce que a licença não aceita. A org recusa a atribuição com a mensagem "A licença do usuário não permite Acesso à página do Visualforce". Crie um conjunto de permissões próprio, por exemplo "Nitzap: Integração", com **apenas** o acesso à classe Apex **`NitzapServiceDeskRest`** do pacote, e atribua ao usuário. Nenhuma permissão de objeto, de campo ou licença adicional é necessária: o pacote grava o fechamento em contexto de sistema.
 
 Além disso, no aplicativo conectado, o escopo **"Gerenciar dados do usuário via APIs (api)"** precisa estar marcado. Sem ele o agente continua respondendo, mas o atendimento não é concluído no Salesforce.
 

@@ -87,10 +87,10 @@ Dados técnicos da ligação entre o Salesforce e o servidor do Nitzap. Normalme
 | 3 | **Rotacionar App Key** | Gera uma App Key nova e **invalida a atual na hora**, depois de uma confirmação. Use só se a chave vazou ou a pedido do suporte. |
 | 4 | **Liberar conexão do Doctor** | Abre, por 15 minutos, o cadastro inicial do Doctor (o Nitzap fora do Salesforce) neste servidor. Nesse tempo, a App Key permite criar um usuário e torná-lo administrador uma única vez. |
 | 5 | **Conexões Autorizadas** | Quantas conexões a licença da empresa permite. Só leitura. |
-| 6 | **Consumer Key (Client ID)** | Do aplicativo conectado do Salesforce usado pelo bot e pelo agente (Agentforce). |
+| 6 | **Consumer Key (Client ID)** | Do aplicativo conectado do Salesforce usado pelo bot, pelo agente (Agentforce) e pelos avisos no celular. |
 | 7 | **Consumer Secret** | O segredo desse aplicativo conectado. |
 
-Os campos 6 e 7 só são necessários para o bot ou o agente. O passo a passo para criar o aplicativo conectado e pegar as chaves está no [guia do Einstein Bot e Agentforce](#connect_einstein_bot).
+Os campos 6 e 7 só são necessários para o bot, o agente ou os [avisos no celular](#nitzap/avisos-no-celular). O passo a passo para criar o aplicativo conectado e pegar as chaves está no [guia do Einstein Bot e Agentforce](#connect_einstein_bot).
 
 ## Conexões
 
