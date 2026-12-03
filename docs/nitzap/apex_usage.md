@@ -1,21 +1,21 @@
-# Nitzap — API Apex para Desenvolvedores
+# 18. Nitzap — API Apex para Desenvolvedores
 
 A classe `nitzap20.NitzapApi` expõe as operações do Nitzap para o seu código Apex: enviar mensagens de texto e mídia, listar templates Meta, enviar templates com variáveis e ler o histórico das conversas — sempre informando **qual conexão (número de WhatsApp)** origina a operação.
 
 <!-- sumario:inicio -->
 **Neste artigo:**
 
-- [Pré-requisitos](#apex_usage/pre-requisitos)
-- [Obter o token de acesso](#apex_usage/1-obter-o-access-token-de-um-usuario)
-- [Enviar texto e mídia](#apex_usage/2-enviar-mensagem-de-texto)
-- [Envio em lote e assíncrono](#apex_usage/5-envio-em-lote-e-envio-assincrono)
-- [Templates Meta: listar e enviar](#apex_usage/6-listar-templates-meta-de-uma-conexao)
-- [Resumo de uma conversa](#apex_usage/8-resumo-de-uma-conversa-em-um-periodo-getchatsummary)
-- [Listar conversas e ler mensagens](#apex_usage/9-listar-conversas-listchats-getchats)
-- [Encontrar o registro de um telefone](#apex_usage/12-encontrar-o-registro-de-um-telefone-findrecordbyphone)
-- [Atendimentos por código: criar, transferir e encerrar](#apex_usage/13-avisar-o-omni-de-um-atendimento-criado-por-codigo-notifyservicedeskchange)
-- [Tratamento de erros](#apex_usage/tratamento-de-erros-resumo)
-- [Limites e boas práticas](#apex_usage/limites-e-boas-praticas)
+- [Pré-requisitos](#nitzap/apex_usage/pre-requisitos)
+- [Obter o token de acesso](#nitzap/apex_usage/1-obter-o-access-token-de-um-usuario)
+- [Enviar texto e mídia](#nitzap/apex_usage/2-enviar-mensagem-de-texto)
+- [Envio em lote e assíncrono](#nitzap/apex_usage/5-envio-em-lote-e-envio-assincrono)
+- [Templates Meta: listar e enviar](#nitzap/apex_usage/6-listar-templates-meta-de-uma-conexao)
+- [Resumo de uma conversa](#nitzap/apex_usage/8-resumo-de-uma-conversa-em-um-periodo-getchatsummary)
+- [Listar conversas e ler mensagens](#nitzap/apex_usage/9-listar-conversas-listchats-getchats)
+- [Encontrar o registro de um telefone](#nitzap/apex_usage/12-encontrar-o-registro-de-um-telefone-findrecordbyphone)
+- [Atendimentos por código: criar, transferir e encerrar](#nitzap/apex_usage/13-avisar-o-omni-de-um-atendimento-criado-por-codigo-notifyservicedeskchange)
+- [Tratamento de erros](#nitzap/apex_usage/tratamento-de-erros-resumo)
+- [Limites e boas práticas](#nitzap/apex_usage/limites-e-boas-praticas)
 
 <!-- sumario:fim -->
 
@@ -418,7 +418,7 @@ Colunas disponíveis para o filtro:
 
 **Como ler o `secondwhatsappid`:** terminando em `@s.whatsapp.net`, é o telefone do contato com DDI (`5527997019622@s.whatsapp.net`); terminando em `@g.us`, é o id do grupo. A exceção é o chat do site, cujo visitante tem um id de 13 dígitos começando com `0` (`0123456789012@s.whatsapp.net`), que não é telefone.
 
-Um número brasileiro pode estar gravado sem o nono dígito: veja a [seção 11](#apex_usage/11-utilitario-variacoes-brasileiras-de-numero-getpossiblebrazilianvariations).
+Um número brasileiro pode estar gravado sem o nono dígito: veja a [seção 11](#nitzap/apex_usage/11-utilitario-variacoes-brasileiras-de-numero-getpossiblebrazilianvariations).
 
 Campos do `ChatInfo` retornado:
 

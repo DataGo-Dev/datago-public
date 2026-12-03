@@ -90,7 +90,7 @@ Dados técnicos da ligação entre o Salesforce e o servidor do Nitzap. Normalme
 | 6 | **Consumer Key (Client ID)** | Do aplicativo conectado do Salesforce usado pelo bot, pelo agente (Agentforce) e pelos avisos no celular. |
 | 7 | **Consumer Secret** | O segredo desse aplicativo conectado. |
 
-Os campos 6 e 7 só são necessários para o bot, o agente ou os [avisos no celular](#nitzap/avisos-no-celular). O passo a passo para criar o aplicativo conectado e pegar as chaves está no [guia do Einstein Bot e Agentforce](#connect_einstein_bot).
+Os campos 6 e 7 só são necessários para o bot, o agente ou os [avisos no celular](#nitzap/avisos-no-celular). O passo a passo para criar o aplicativo conectado e pegar as chaves está no [guia do Einstein Bot e Agentforce](#nitzap/connect_einstein_bot).
 
 ## Conexões
 
@@ -122,7 +122,7 @@ A tela de cada conexão tem o nome, o [canal de envio vinculado](#nitzap/conexao
 | :---: | --- | --- |
 | 1 | Aba **Configurações** | |
 | 2 | **IA: Responder automaticamente áudios com transcrição** | Liga a resposta automática da IA aos áudios recebidos neste número, a partir da transcrição. |
-| 3 | **Abrir tutorial de configuração do agente** | Abre o [guia do Einstein Bot e Agentforce](#connect_einstein_bot/configurando-o-agente-bot). |
+| 3 | **Abrir tutorial de configuração do agente** | Abre o [guia do Einstein Bot e Agentforce](#nitzap/connect_einstein_bot/configurando-o-agente-bot). |
 | 4 | **Resposta automática (bot/agente)** | **Nenhum**, **Agentforce (agente)** ou **Einstein Bot**. Só um por conexão. |
 | 5 | **Agentforce: agente desta conexão** | O agente do Salesforce que responde neste número. Obrigatório com **Agentforce**. |
 | 6 | Aviso amarelo | Aparece quando a resposta automática está ligada sem agente ou bot escolhido: nada é respondido até você escolher. |
@@ -134,7 +134,7 @@ A tela de cada conexão tem o nome, o [canal de envio vinculado](#nitzap/conexao
 | 12 | **Omni: Regras de Compartilhamento** | Aplica as regras de compartilhamento do Salesforce no Omni. É preciso atualizar a página para ver a mudança. |
 | 13 | **Usuários Prioritários** | Quem recebe as conversas de números não cadastrados ou de donos que não estão conectados. Vazio: todos os membros recebem. |
 
-Os tempos do bot (nº 7 a 9) e as dúvidas mais comuns sobre eles estão explicados em detalhe no [guia do Einstein Bot e Agentforce](#connect_einstein_bot/configurando-o-agente-bot).
+Os tempos do bot (nº 7 a 9) e as dúvidas mais comuns sobre eles estão explicados em detalhe no [guia do Einstein Bot e Agentforce](#nitzap/connect_einstein_bot/configurando-o-agente-bot).
 
 Nas versões mais novas do Nitzap, esta aba tem também o bloco **Chamadas de voz**, que libera as ligações pelo Nitzap nesta conexão. Veja [Chamadas de voz](#nitzap/chamadas-de-voz/habilitar-as-chamadas-na-conexao-administrador).
 

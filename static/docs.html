@@ -724,6 +724,10 @@
         const DOCS_BASE_URL = new URL('../docs/', location.href);
         const GITHUB_DOC_PATTERN = /^https?:\/\/github\.com\/DataGo-Dev\/datago-public\/blob\/[^/]+\/docs\/(.+?\.md)(#.*)?$/i;
         const HEADLESS_GROUP = 'Nitzap-Headless';
+        const MOVED_SLUGS = new Map([
+            ['connect_einstein_bot', 'nitzap/connect_einstein_bot'],
+            ['apex_usage', 'nitzap/apex_usage']
+        ]);
         const PRODUCTS = {
             salesforce: {
                 pageTitle: 'Documentação do Nitzap',
@@ -1099,8 +1103,18 @@
             renderState('Esse documento não existe mais ou mudou de endereço. <a href="#">Ver todos os documentos</a>');
         }
 
+        function currentAddressOf(key) {
+            const separator = key.indexOf('/');
+            const firstPart = separator < 0 ? key : key.slice(0, separator);
+            const rest = separator < 0 ? '' : key.slice(separator);
+            const movedTo = MOVED_SLUGS.get(firstPart);
+            return movedTo ? movedTo + rest : key;
+        }
+
         function resolveHash() {
-            const key = decodeURIComponent(location.hash.slice(1));
+            const typedKey = decodeURIComponent(location.hash.slice(1));
+            const key = currentAddressOf(typedKey);
+            if (key !== typedKey) history.replaceState(null, '', '#' + key);
             if (!key) return { home: true };
             if (docsBySlug.has(key)) return { slug: key };
             const separator = key.lastIndexOf('/');

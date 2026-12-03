@@ -57,7 +57,7 @@ Em **Nitzap Config > Configuração > Integração**, confira se a **Consumer Ke
 
 ![Configuração > Integração](images/config-integracao.png)
 
-Se a empresa já usa o bot ou o agente (Agentforce) do Nitzap, essas credenciais já estão salvas: o aviso no celular usa o mesmo aplicativo. Se estiverem vazias, crie o aplicativo e copie as chaves seguindo o [guia do Einstein Bot e Agentforce](#connect_einstein_bot), e depois confira os passos 2 e 3 abaixo.
+Se a empresa já usa o bot ou o agente (Agentforce) do Nitzap, essas credenciais já estão salvas: o aviso no celular usa o mesmo aplicativo. Se estiverem vazias, crie o aplicativo e copie as chaves seguindo o [guia do Einstein Bot e Agentforce](#nitzap/connect_einstein_bot), e depois confira os passos 2 e 3 abaixo.
 
 ## 2. Aplicativo cliente externo
 

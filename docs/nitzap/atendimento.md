@@ -120,7 +120,7 @@ Há três jeitos:
 
 - **Automático:** com **Habilitar atendimento** ligado na conexão, basta enviar a primeira mensagem ao cliente.
 - **Pelo botão direito:** abre o atendimento para você, para outro usuário ou direto na fila de uma equipe (veja abaixo).
-- **Pelo bot:** quando o bot ou agente transfere a conversa, ela entra na fila da equipe. Veja o guia do [Einstein Bot e Agentforce](../connect_einstein_bot.md).
+- **Pelo bot:** quando o bot ou agente transfere a conversa, ela entra na fila da equipe. Veja o guia do [Einstein Bot e Agentforce](connect_einstein_bot.md).
 
 Se o cliente já tem um atendimento aberto naquela conexão, o Nitzap avisa **Atendimento já aberto** e mostra com quem está.
 
@@ -251,7 +251,7 @@ Ao fechar:
 
 O Nitzap não pede motivo nem resumo para fechar. Se a empresa precisa registrar o resultado do atendimento, use o **Fluxo ao fechar atendimento**.
 
-Nas conexões com bot ou agente, o atendimento também é fechado sozinho quando o cliente para de responder e a **Mensagem por falta de resposta** é enviada. Veja o guia do [Einstein Bot e Agentforce](../connect_einstein_bot.md).
+Nas conexões com bot ou agente, o atendimento também é fechado sozinho quando o cliente para de responder e a **Mensagem por falta de resposta** é enviada. Veja o guia do [Einstein Bot e Agentforce](connect_einstein_bot.md).
 
 ## A Tarefa do atendimento
 

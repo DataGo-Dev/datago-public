@@ -1,4 +1,4 @@
-# Configuração do Einstein Bot/AgentForce no Nitzap
+# 17. Configuração do Einstein Bot/AgentForce no Nitzap
 
 Configuração inicial. 
 Obs: A configuração abaixo é apenas um Start do requerido para rodar o Bot. Pode ser que ao configurar como abaixo será necessário ainda 
@@ -7,15 +7,15 @@ habilitar e desabilitar funções que dependem de cada fluxo de segurança de ca
 <!-- sumario:inicio -->
 **Neste artigo:**
 
-- [Configurar o agente na conexão](#connect_einstein_bot/configurando-o-agente-bot)
-- [Como o bot aparece no WhatsApp](#connect_einstein_bot/como-as-opcoes-do-bot-aparecem-no-whatsapp)
-- [Quando o cliente manda áudio](#connect_einstein_bot/quando-o-cliente-manda-audio)
-- [O que o Nitzap envia para o bot](#connect_einstein_bot/o-que-o-nitzap-envia-para-o-bot)
-- [Encerrar o atendimento automaticamente](#connect_einstein_bot/encerrando-o-atendimento-automaticamente)
-- [Dúvidas sobre os tempos de pausa e ociosidade](#connect_einstein_bot/duvidas-frequentes-sobre-os-tempos)
-- [Controlar o atendimento pelo Apex](#connect_einstein_bot/o-bot-controlando-o-atendimento-pelo-apex)
-- [Criar a tarefa por conta própria](#connect_einstein_bot/alternativa-criar-a-tarefa-por-conta-propria)
-- [Testar o agente](#connect_einstein_bot/testando-o-agente)
+- [Configurar o agente na conexão](#nitzap/connect_einstein_bot/configurando-o-agente-bot)
+- [Como o bot aparece no WhatsApp](#nitzap/connect_einstein_bot/como-as-opcoes-do-bot-aparecem-no-whatsapp)
+- [Quando o cliente manda áudio](#nitzap/connect_einstein_bot/quando-o-cliente-manda-audio)
+- [O que o Nitzap envia para o bot](#nitzap/connect_einstein_bot/o-que-o-nitzap-envia-para-o-bot)
+- [Encerrar o atendimento automaticamente](#nitzap/connect_einstein_bot/encerrando-o-atendimento-automaticamente)
+- [Dúvidas sobre os tempos de pausa e ociosidade](#nitzap/connect_einstein_bot/duvidas-frequentes-sobre-os-tempos)
+- [Controlar o atendimento pelo Apex](#nitzap/connect_einstein_bot/o-bot-controlando-o-atendimento-pelo-apex)
+- [Criar a tarefa por conta própria](#nitzap/connect_einstein_bot/alternativa-criar-a-tarefa-por-conta-propria)
+- [Testar o agente](#nitzap/connect_einstein_bot/testando-o-agente)
 
 <!-- sumario:fim -->
 
@@ -55,7 +55,7 @@ Ou libere IPS do Nitzap
 Também deve adicionar o usuário que irá executar em Politicas OAuth
 <img width="673" height="506" alt="Screenshot 2026-08-27 at 09 30 55" src="https://github.com/user-attachments/assets/8257e3ff-d507-4a9f-9031-1b58cd79a642" />
 
-Esse usuário de execução precisa de permissão para chamar a API do pacote: é com ele que o Nitzap conclui as tarefas de atendimento. Qual conjunto de permissões atribuir está em [Permissões que só você pode liberar](#connect_einstein_bot/permissoes-que-so-voce-pode-liberar).
+Esse usuário de execução precisa de permissão para chamar a API do pacote: é com ele que o Nitzap conclui as tarefas de atendimento. Qual conjunto de permissões atribuir está em [Permissões que só você pode liberar](#nitzap/connect_einstein_bot/permissoes-que-so-voce-pode-liberar).
 
 Se você ainda não configurou um usuário integração na sua organização consulte:
 
@@ -344,7 +344,7 @@ Sem contato na Task e sem telefone, o método recusa a chamada com erro claro, e
 **Não envie a despedida por conta própria em paralelo.** Se ela sair antes de o Nitzap encerrar a sessão do agente, conta como mensagem de atendimento e reinicia a contagem da mensagem por falta de resposta, e o cliente recebe "conversa encerrada por inatividade" minutos depois de já ter sido despedido. Deixando o texto no `closeServiceDesk`, a ordem fica garantida.
 
 Os três métodos estão detalhados, com todas as regras e mensagens de erro, nas seções 14 a 16 de:
-https://github.com/DataGo-Dev/datago-public/blob/main/docs/apex_usage.md
+https://github.com/DataGo-Dev/datago-public/blob/main/docs/nitzap/apex_usage.md
 
 # Alternativa: criar a tarefa por conta própria
 
@@ -365,7 +365,7 @@ Nesse caminho, três campos precisam estar preenchidos na criação para o Nitza
 | `nitzap20__Date_Time_Start_Chat__c` | momento em que o atendimento começou | Marca o início do histórico. É a partir dessa data que o Nitzap lê as mensagens da conversa dentro da tarefa; em branco, a tarefa abre sem histórico |
 
 Os detalhes desse caminho estão na seção 13 de:
-https://github.com/DataGo-Dev/datago-public/blob/main/docs/apex_usage.md
+https://github.com/DataGo-Dev/datago-public/blob/main/docs/nitzap/apex_usage.md
 
 Esse mesmo guia traz tudo o que o bot pode fazer pelo Apex: enviar mensagens e templates, ler conversas, consultar métricas e encontrar o registro de um telefone.
 
