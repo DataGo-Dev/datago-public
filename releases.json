@@ -1,5 +1,13 @@
 [
   {
+    "id": 469553520,
+    "tag_name": "v1.777.0",
+    "name": "1.777.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001EXd3IAG)\n\n## Conectores por conversa\nNo painel IA do Nitzap, a nova aba **Conectores** mostra os conectores que a IA pode usar naquela conversa: os da empresa que o administrador colocou no agente e os do próprio vendedor. Cada um tem uma chave para ligar ou desligar só naquela conversa, sem mudar as outras. Depende do servidor atualizado.\n\n## Conectores do vendedor\nEm **Gerenciar meus conectores**, cada vendedor conecta o próprio MCP (sem login, com token de acesso ou com login OAuth) e passa a usá-lo no Chat e no Copiloto. Ferramenta do conector próprio que altera dados pede aprovação no Chat. Os conectores da empresa continuam só com o administrador, que não vê os conectores pessoais dos vendedores. Depende do servidor atualizado.\n\n## IA nos grupos\nO robô da IA agora aparece nas conversas de grupo, com o Chat (resumir, sugerir resposta, perguntar sobre o grupo) e a aba Conectores. Copiloto automático e piloto automático continuam só em conversa com um cliente. Depende do servidor atualizado.\n\n## Melhorias\n**Conversa em janela maior.** A janela da conversa (Omni e \"Abrir em janela\") ficou mais larga e mais alta e já abre com o painel da IA ao lado.\n\n## Correções\n**Balão do Copiloto cortado.** Com a conversa estreita, o balão da sugestão passava da borda e era cortado. Agora ele se ajusta ao espaço da conversa e a seta continua apontando para o robô.\n",
+    "published_at": "2026-12-04T18:26:26Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.777.0"
+  },
+  {
     "id": 469150654,
     "tag_name": "v1.776.0",
     "name": "1.776.0",
