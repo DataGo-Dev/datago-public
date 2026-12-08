@@ -28,7 +28,7 @@ O Nitzap Config é uma aba na página do Nitzap, ao lado de **Metricas**. Só en
 | Menu | Submenu | O que tem | Onde está explicado |
 | --- | --- | --- | --- |
 | **Configuração** | Preferências | Regras gerais das conversas, do atendimento e das mensagens. | [Aqui](#nitzap/nitzap-config/preferencias) |
-| | Inteligência Artificial | Provedor e token da IA, transcrição de áudio. | [Habilitar a IA](#nitzap/omni/habilitar-a-ia-administrador) |
+| | Inteligência Artificial | Chaves de IA, transcrição, agentes, instruções, agentes por função e conectores. | [Inteligência Artificial](#nitzap/inteligencia-artificial) |
 | | Integração | Servidor do Nitzap, App Key e credenciais do Salesforce. | [Aqui](#nitzap/nitzap-config/integracao) |
 | **Conexões** | Conexões | Os números de WhatsApp, o chat do site e o chat interno. | [Conectar um número](#nitzap/conexao-whatsapp) e [abaixo](#nitzap/nitzap-config/conexoes-a-lista-de-numeros) |
 | | Membros | Quem usa o Nitzap, licenças e administradores. | [Aqui](#nitzap/nitzap-config/membros) |
@@ -68,11 +68,11 @@ Regras que valem para todas as conexões. Depois de mudar, clique em **Salvar Co
 
 ### Inteligência Artificial
 
-Aqui ficam o provedor de IA, o modelo e o token da empresa, e as opções de transcrição de áudio: forçar a transcrição para todos, transcrever todos os áudios no servidor (e os de grupos) e o provedor da transcrição.
+Aqui ficam as chaves de IA da empresa, a transcrição de áudio, os agentes, a biblioteca de instruções, os agentes por função e os conectores MCP.
 
-![Configuração > Inteligência Artificial](images/ia-configuracao.png)
+![Configuração > Inteligência Artificial](images/ia-chaves.png)
 
-A explicação campo a campo está em [Habilitar a IA (administrador)](#nitzap/omni/habilitar-a-ia-administrador), no guia do Omni.
+O passo a passo, aba por aba, e o uso na conversa estão em [Inteligência Artificial: chaves, agentes e o Nitzap Bot](#nitzap/inteligencia-artificial).
 
 ### Integração
 
