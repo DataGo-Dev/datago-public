@@ -1,5 +1,13 @@
 [
   {
+    "id": 473664871,
+    "tag_name": "v1.778.0",
+    "name": "1.778.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001GDS9IAO)\n\n## Microfone no Chat da IA\nO Chat do Nitzap Bot ganhou um microfone ao lado do botão de enviar. Você fala a pergunta (até 2 minutos) e o texto transcrito entra na caixa para revisar antes de mandar. Precisa do microfone liberado no navegador e da transcrição de áudio configurada. Depende do servidor atualizado.\n\n## Origem do lead no chat do site\nO chat do site passa a guardar de onde o visitante veio: UTM (source, medium, campaign, term e content), gclid do Google, fbclid da Meta, página de entrada e site de origem. Essa origem aparece na nota do atendimento, e o chat envia os eventos `nitzap_chat_open` e `nitzap_chat_lead` para o dataLayer do site (Google Tag Manager e GA4). Na configuração do chat do site, a nova seção **Origem do lead** aceita até 20 etiquetas próprias da empresa, como `origem` em `?origem=feira`: digite o nome e tecle Enter. Depende do servidor atualizado.\n\n## Melhorias\n**Painel da IA mais enxuto.** O painel agora se chama Nitzap Bot, a linha \"Converse com a IA\" saiu e \"Nova conversa\" virou um ícone ao lado do histórico.\n\n**Conectores agora são MCP.** No painel da IA, a aba Conectores passou a se chamar MCP, assim como \"Gerenciar meus MCPs\".\n\n**Balão do Copiloto.** O X de fechar fica no canto de cima, e o balão some sozinho 2 segundos depois que você começa a digitar. A sugestão continua na aba Copiloto do painel.\n\n**Menu ⋮ da conversa ao passar o mouse.** As opções abrem só de passar o mouse nos três pontinhos. Com clique, o menu fica aberto até você clicar fora.\n\n## Correções\n**Ícones do campo de digitar em duas linhas.** Em telas menores, ao digitar, os ícones desciam para uma segunda linha. Agora a barra fica sempre numa linha e, com pouco espaço, \"Sussurrar\" mostra só o cadeado.\n\n**Resumo de período no ano errado.** \"Resumir os últimos 30 dias\" podia resumir a conversa do ano anterior. Agora o pedido leva as datas exatas, com o ano.\n\n**Marca interna na resposta da IA.** Às vezes a resposta da IA trazia uma marcação interna da conversa. Agora ela é retirada da resposta e também do Usar, do Enviar agora e do Copiar.\n",
+    "published_at": "2026-12-08T11:56:01Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.778.0"
+  },
+  {
     "id": 469553520,
     "tag_name": "v1.777.0",
     "name": "1.777.0",
