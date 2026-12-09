@@ -1,5 +1,13 @@
 [
   {
+    "id": 475326418,
+    "tag_name": "v1.781.0",
+    "name": "1.781.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001HTJZIA4)\n\n## Login no Salesforce sem app no pacote\nO Nitzap passa a entrar no Salesforce, no botão **Conectar com Salesforce** (Configuração > Integração > Credenciais Salesforce) e no conector do Salesforce na IA, pelo app **Nitzap** da DataGo, que vale para qualquer org sem instalar nada. Ao atualizar, os apps \"Nitzap\" e \"Nitzap MCP\" saem do Gerenciador de aplicativo de cliente externo da org. O login continua exigindo PKCE e o token de renovação muda a cada uso. O administrador conecta direto; se um usuário comum precisar conectar o conector do Salesforce, o administrador instala o app **Nitzap** em Configuração > Uso de OAuth do Connected Apps.\n\n## Melhorias\n**Credenciais Salesforce avisa quando a conexão cai.** Se o Salesforce recusar a renovação da conexão (usuário que conectou desativado, acesso revogado ou 30 dias sem uso), o cartão mostra \"Conexão perdida\", a data e o botão Reconectar, em vez de seguir dizendo \"Conectado como\". Depende do servidor atualizado.\n\n**Credenciais Salesforce cita o Einstein Bot.** O cartão em Configuração > Integração agora diz que a conexão pelo login do administrador vale para o bot (Agentforce ou Einstein Bot) e para os avisos no celular. Conferimos que o Einstein Bot funciona com essa conexão, sem vincular nenhum app ao bot.\n\n**Loja de conectores sem nomes cortados.** Em telas de notebook, o nome do serviço e o selo \"Sem credencial\" ficavam cortados nos cartões já adicionados. Agora os cartões são mais largos e tudo aparece inteiro.\n\n## Correções\n**Conectar meu WhatsApp não fica mais preso no QR.** Quem criava o login no Nitzap Connect e já ia conectar o WhatsApp lia o QR, o celular conectava, mas a tela seguia no QR e a conexão não era vinculada ao usuário. Agora a tela reconhece a conexão e vincula o número. Se o Nitzap recusar o acesso, ela avisa na hora, em vez de esperar 10 minutos. O Omni também passa a mostrar a conexão nova sem precisar recarregar a página.\n",
+    "published_at": "2026-12-09T17:49:19Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.781.0"
+  },
+  {
     "id": 474294509,
     "tag_name": "v1.780.0",
     "name": "1.780.0",
