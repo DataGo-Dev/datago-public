@@ -1,5 +1,13 @@
 [
   {
+    "id": 474294509,
+    "tag_name": "v1.780.0",
+    "name": "1.780.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001H8wfIAC)\n\n## Conectar o Salesforce sem app conectado\nEm Configuração > Integração > Credenciais Salesforce, o botão **Conectar com Salesforce** abre o login de um administrador e pronto: o Nitzap passa a usar essa conexão no Agentforce e nos avisos no celular, sem criar app conectado nem copiar Consumer Key e Secret. A tela mostra com qual conta está conectado e desde quando, com Reconectar e Desconectar. Quem já usa um app conectado próprio não precisa mudar nada: os campos continuam lá, e a conexão pelo login tem prioridade quando existe. O pacote instala o app \"Nitzap\" usado nesse login. Depende do servidor atualizado.\n\n## Nitzap no celular\nNo app Salesforce do celular, tocar numa conversa abre a conversa na tela toda, como no WhatsApp, e o **Voltar** leva de volta à lista no mesmo ponto. O registro do contato não abre mais sozinho: fica no menu de opções da conversa, em **Abrir registro**. A conversa abre sem o painel do Nitzap Bot por cima e sem o teclado subir, que agora só aparece quando você toca no campo de digitar.\n\n## Correções\n**Template no celular.** No \"Visualizar Template\", as variáveis ficavam numa coluna espremida ao lado da prévia e não dava para preencher. Agora, no celular, um seletor no topo alterna entre **Variáveis** (com quantas faltam) e **Prévia**, cada uma na tela toda. A prévia mostra a mensagem já com o que você digitou, no celular e no computador.",
+    "published_at": "2026-12-09T13:58:10Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.780.0"
+  },
+  {
     "id": 473876978,
     "tag_name": "v1.779.0",
     "name": "1.779.0",
