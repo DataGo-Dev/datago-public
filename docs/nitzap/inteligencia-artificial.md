@@ -261,7 +261,7 @@ O conector do Salesforce dá à IA acesso aos registros da própria org: consult
 | :---: | --- |
 | 1 | **Nome:** pode trocar. |
 | 2 | **Endereço do servidor MCP:** já vem com o endereço da sua org. |
-| 3 | **Usa o app da DataGo:** o login passa pelo app **Nitzap MCP**, que vem no pacote a partir da versão **1.779.0**. Não é preciso criar app externo no Salesforce. |
+| 3 | **Usa o app da DataGo:** o login passa pelo app **Nitzap** da DataGo, que vale para qualquer org sem instalar nada. Não é preciso criar app no Salesforce. |
 | 4 | **Ligado:** desligado, nenhum agente usa o conector. |
 | 5 | **Salvar.** Depois, clique em **Conectar** na lista, entre com a conta do Salesforce que a IA deve usar e clique em **Permitir**. |
 
@@ -378,5 +378,5 @@ Os MCPs da empresa continuam com o administrador, na aba [Conectores](#nitzap/in
 | A IA não leu um PDF ou uma imagem. | Alguns modelos não leem PDF ou imagem. Use um modelo que leia (os da Anthropic, OpenAI e Google Gemini leem) e peça de novo, de preferência numa **Nova conversa**. |
 | A IA não segue uma regra da empresa. | Escreva a regra numa instrução da biblioteca, com um **Consultar quando** claro, e ligue a instrução ao agente. Regras que valem sempre vão em **Instruções gerais**. |
 | O conector mostra que falta conectar ou a IA diz que a credencial foi recusada. | Clique em **Reconectar** na aba **Conectores** e entre com a conta da empresa. |
-| O login do conector do Salesforce termina com o aviso de que o app OAuth não está instalado na org. | O pacote da org é anterior à 1.779.0. Atualize o pacote do Nitzap e conecte de novo. Com app externo próprio, confira os escopos, o PKCE e os tokens JWT para usuários nomeados. |
+| O login do conector do Salesforce é recusado para quem não é administrador. | A Salesforce só deixa usar um app que não foi instalado na org a quem tem permissão para aprová-lo. O administrador instala o app **Nitzap** em **Configuração > Uso de OAuth do Connected Apps** (botão **Instalar**) e a pessoa conecta de novo. Com app externo próprio, confira os escopos, o PKCE e os tokens JWT para usuários nomeados. |
 | Um vendedor não vê um conector na aba MCP. | O conector precisa estar ligado ao agente do Chat ou do Copiloto que vale para a função dele, no cadastro do agente. |
