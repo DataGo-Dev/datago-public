@@ -1,5 +1,13 @@
 [
   {
+    "id": 475632687,
+    "tag_name": "v1.782.0",
+    "name": "1.782.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001HcTJIA0)\n\n## Confirmação antes de ligar\nO telefone no topo da conversa fica ao lado do robô do Nitzap Bot, e dava para ligar sem querer. Agora o clique no telefone abre uma janelinha logo embaixo com \"Ligar para (contato)?\" e a conexão usada. A ligação só começa no botão **Ligar**. Para desistir, clique em Cancelar, aperte Esc, clique de novo no telefone ou clique fora da janelinha.\n\n## Melhorias\n**\"Buscar na conversa\" acha o que foi falado nos áudios.** A busca passa a olhar também a transcrição dos áudios. Quando a palavra está só no que foi falado, o resultado mostra a transcrição com a palavra destacada e a marca **Áudio**. Depende do servidor atualizado.\n\n**Nitzap Bot acha uma mensagem pelo que ela diz.** No Salesforce, ao pedir algo como \"em que dia recebi a mensagem sobre a agenda do Rodrigo?\", o Nitzap Bot procura na conversa pelas palavras do trecho, inclusive na transcrição dos áudios, e responde com a data, em vez de ler a conversa inteira. Quando precisa ler o histórico a partir do começo, ele agora consegue seguir adiante até as mensagens mais recentes. Depende do servidor atualizado.\n\n**MCP pessoal fica só com você.** Na aba **MCP** do Nitzap Bot, o texto explica que a escolha vale para você nesta conversa e que os MCPs marcados como **Seu** entram com a sua conta. O que eles trazem não aparece para os colegas: as sugestões do Copiloto feitas com os seus MCPs ficam só no seu histórico. Depende do servidor atualizado.",
+    "published_at": "2026-12-09T19:14:21Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.782.0"
+  },
+  {
     "id": 475326418,
     "tag_name": "v1.781.0",
     "name": "1.781.0",
