@@ -1,5 +1,13 @@
 [
   {
+    "id": 475737920,
+    "tag_name": "v1.783.0",
+    "name": "1.783.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001Hk4HIAS)\n\n## Melhorias\n**Template da Meta no celular com Parâmetros e Prévia separados.** No app Salesforce, a janela do template da Meta mostra uma coisa de cada vez: um seletor no topo troca entre **Parâmetros**, com quantos campos faltam (ou ✓ quando está tudo preenchido), e **Prévia**. A janela abre nos parâmetros quando falta preencher algo e direto na prévia quando não falta nada. A prévia, no celular e no computador, passa a mostrar a mensagem com o que foi digitado, mantendo {{1}}, {{2}} onde ainda falta. No computador as duas partes continuam lado a lado.\n\n**Transferir e Vincular atendimento cabem no celular.** No celular, o **Tipo** e a busca ficam um embaixo do outro, em vez de o Tipo ficar espremido e quebrar o nome (\"Usu/ário\", \"Cas/o\"). Ao transferir, o **Resumir ao transferir** ganha uma linha só para ele, acima dos botões, sem encavalar no Cancelar.",
+    "published_at": "2026-12-09T20:35:15Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.783.0"
+  },
+  {
     "id": 475632687,
     "tag_name": "v1.782.0",
     "name": "1.782.0",
