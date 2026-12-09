@@ -656,7 +656,7 @@ Regras:
 - O telefone do contato vem do `WhoId`/`WhatId` da `Task` (campo `nitzap20__WhatsAppId__c`). Sem telefone, a despedida é pulada e o encerramento segue.
 - Não mande a despedida por fora com `sendText` num `@future` paralelo. É exatamente a corrida que este método existe para evitar.
 - Exige o backend Nitzap da mesma versão desta API ou mais novo.
-- Quando a mensagem por falta de resposta encerra o atendimento no bot, o próprio Nitzap chama este fechamento no Salesforce, pela rota `/services/apexrest/nitzap20/service-desk/close-idle` do pacote, com as credenciais do aplicativo conectado do bot. A `Task` é concluída com o aviso interno "Atendimento encerrado por inatividade do contato". Para reagir a esse fechamento, use um Flow disparado pela `Task`.
+- Quando a mensagem por falta de resposta encerra o atendimento no bot, o próprio Nitzap chama este fechamento no Salesforce, pela rota `/services/apexrest/nitzap20/service-desk/close-idle` do pacote, com a conexão da org em **Nitzap Config > Configuração > Integração > Credenciais Salesforce** (ou com o app conectado próprio, em orgs configuradas antes da 1.780.0). A `Task` é concluída com o aviso interno "Atendimento encerrado por inatividade do contato". Para reagir a esse fechamento, use um Flow disparado pela `Task`.
 - `Task` de outro tipo ou sem conexão lança `NitzapApiException` antes de qualquer alteração.
 
 ---

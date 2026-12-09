@@ -7,6 +7,7 @@ habilitar e desabilitar funções que dependem de cada fluxo de segurança de ca
 <!-- sumario:inicio -->
 **Neste artigo:**
 
+- [Conectar o Salesforce ao Nitzap](#nitzap/connect_einstein_bot/conectar-o-salesforce-ao-nitzap)
 - [Configurar o agente na conexão](#nitzap/connect_einstein_bot/configurando-o-agente-bot)
 - [Como o bot aparece no WhatsApp](#nitzap/connect_einstein_bot/como-as-opcoes-do-bot-aparecem-no-whatsapp)
 - [Quando o cliente manda áudio](#nitzap/connect_einstein_bot/quando-o-cliente-manda-audio)
@@ -16,64 +17,31 @@ habilitar e desabilitar funções que dependem de cada fluxo de segurança de ca
 - [Controlar o atendimento pelo Apex](#nitzap/connect_einstein_bot/o-bot-controlando-o-atendimento-pelo-apex)
 - [Criar a tarefa por conta própria](#nitzap/connect_einstein_bot/alternativa-criar-a-tarefa-por-conta-propria)
 - [Testar o agente](#nitzap/connect_einstein_bot/testando-o-agente)
+- [Alternativa: app conectado próprio](#nitzap/connect_einstein_bot/alternativa-app-conectado-proprio)
 
 <!-- sumario:fim -->
 
-Para iniciar a configuração deve-se criar um aplicativo conectado externo no Salesforce para realizar a comunicação do Nitzap com o Salesforce
-Para isso 
-1. clique em Configurações
-2. Na busca rápida pesquise por "Gerenciador de aplicativo de cliente externo".
-3. Clique em "Novo aplicativo cliente externo"
+# Conectar o Salesforce ao Nitzap
 
-Na criação Habilite OAuth e selecione os escopos da imagem abaixo
-<img width="1253" height="607" alt="image" src="https://github.com/user-attachments/assets/73ed3b5b-3709-4142-bbef-062a4aa80871" />
+O bot e o agente rodam no Salesforce, e o servidor do Nitzap conversa com eles em nome da sua org. Para isso, um administrador do Salesforce conecta a org ao Nitzap uma vez, com o próprio login. Não é preciso criar aplicativo conectado, copiar chaves nem escolher usuário de execução. Disponível a partir da versão **1.780.0** do pacote.
 
+1. Em **Nitzap Config › Configuração › Integração**, no cartão **Credenciais Salesforce**, clique em **Conectar com Salesforce**.
+2. Na janela do Salesforce, entre com um usuário **Administrador do sistema** e clique em **Permitir**.
+3. O cartão passa a mostrar **Conectado como** e a conta usada.
 
-ou contato a Datago para consultoria personalizada.
+![Credenciais Salesforce conectadas](images/config-credenciais-conectado.png)
 
-Entre os escopos, o **"Gerenciar dados do usuário via APIs (api)"** é obrigatório: além de falar com o agente, o Nitzap usa esse aplicativo para chamar a API do próprio pacote no Salesforce, por exemplo para concluir a tarefa de atendimento quando a mensagem por falta de resposta encerra a conversa. Sem esse escopo, o bot funciona, mas o atendimento fica aberto no Salesforce depois do aviso.
+| Nº | O que é |
+| :---: | --- |
+| 1 | **Conectado como**, a conta de quem conectou e desde quando. |
+| 2 | **Reconectar:** entra de novo, por exemplo quando o administrador que conectou sai da empresa. |
+| 3 | **Desconectar:** o Nitzap deixa de usar a conexão. |
+| 4 | **Ou use um app conectado próprio:** só para quem já configurou assim (veja o fim desta página). |
 
-Você deve habilitar o fluxo de credencias do cliente
+A mesma conexão serve para o **Agentforce**, para o **Einstein Bot**, para o fechamento do atendimento por falta de resposta e para os [avisos no celular](#nitzap/avisos-no-celular). O que o Salesforce pede no login, quem deve conectar, o que fazer em orgs que restringem IPs e os erros mais comuns estão em [Credenciais Salesforce](#nitzap/nitzap-config/credenciais-salesforce).
 
-<img width="420" height="213" alt="image" src="https://github.com/user-attachments/assets/56824720-9165-4803-8bb4-a376175ee988" />
+Quem já configurou um aplicativo conectado próprio, como era feito antes da 1.780.0, não precisa mudar nada: o Nitzap continua usando esse app enquanto a org não for conectada pelo botão. O passo a passo antigo está em [Alternativa: app conectado próprio](#nitzap/connect_einstein_bot/alternativa-app-conectado-proprio).
 
-Na parte de Segurança habilite: "Emitir tokens de acesso com base em Token da Web do JSON (JWT) para usuários nomeados".
-<img width="671" height="303" alt="image" src="https://github.com/user-attachments/assets/cbbe53aa-7082-4f24-ae19-9bff956696c6" />
-
-Clique em criar.
-
-Adicionalmente relaxe os IPS como abaixo (Apenas se sua organização permitir, caso contrário você pode liberar os IPS):
-<img width="1249" height="343" alt="image" src="https://github.com/user-attachments/assets/06f0c519-38a0-46a7-a2f9-e7aa6dd1fb1d" />
-Ou libere IPS do Nitzap
-178.156.203.218
-178.156.194.8
-178.156.205.98
-178.156.196.62
-178.156.193.203
-178.156.140.66
-
-Também deve adicionar o usuário que irá executar em Politicas OAuth
-<img width="673" height="506" alt="Screenshot 2026-08-27 at 09 30 55" src="https://github.com/user-attachments/assets/8257e3ff-d507-4a9f-9031-1b58cd79a642" />
-
-Esse usuário de execução precisa de permissão para chamar a API do pacote: é com ele que o Nitzap conclui as tarefas de atendimento. Qual conjunto de permissões atribuir está em [Permissões que só você pode liberar](#nitzap/connect_einstein_bot/permissoes-que-so-voce-pode-liberar).
-
-Se você ainda não configurou um usuário integração na sua organização consulte:
-
-https://help.salesforce.com/s/articleView?id=platform.integration_user.htm&type=5
-
-Ao criar vá em configurações e em Configurações do OAuth > Chave e segredo do consumidor
-<img width="653" height="707" alt="image" src="https://github.com/user-attachments/assets/3efd0146-974d-410a-8841-3287ede71355" />
-
-Copia as chaves e vá em Nitzap COnfig > Configurações
-<img width="678" height="159" alt="image" src="https://github.com/user-attachments/assets/e7b5b112-9652-4eb1-a31e-973f3bbb01d0" />
-
-Coloque em Credenciais Salesforce e clique em Salvar Configurações
-<img width="567" height="519" alt="image" src="https://github.com/user-attachments/assets/a83f93fc-a7f3-48f7-b6ed-888ede2362d5" />
-
-Confira se em:
-"Configurações do OAuth e do OpenID Connect" 
-esteja habilitado:
-Permitir código de autorização e fluxo de credenciais
 
 # Configurando o Agente/Bot
 
@@ -158,22 +126,24 @@ Quando a **mensagem por falta de resposta** é enviada, o Nitzap entende que a c
 2. Envia a mensagem ao contato.
 3. Avisa o Salesforce: a `Task` do atendimento é concluída, o Omni é atualizado e fica registrado no chat o aviso interno "Atendimento encerrado por inatividade do contato", visível só para os atendentes.
 
-O passo 3 é o que fecha a janela do atendimento no Salesforce, e é o único que depende de configuração da sua organização. Ele usa o **mesmo aplicativo conectado** do agente, chamando a API do próprio pacote Nitzap. Não há nada para preencher no Nitzap: se as permissões abaixo estiverem corretas, funciona sozinho.
+O passo 3 é o que fecha a janela do atendimento no Salesforce, e é o único que depende de configuração da sua organização. Ele usa a **mesma conexão** do agente ([Conectar o Salesforce ao Nitzap](#nitzap/connect_einstein_bot/conectar-o-salesforce-ao-nitzap)), chamando a API do próprio pacote Nitzap. Não há nada para preencher: com a org conectada pelo login de um administrador, funciona sozinho.
 
 Para reagir a esse fechamento, por exemplo encerrar o Caso vinculado ou disparar uma pesquisa de satisfação, crie um Flow disparado pela `Task` quando `nitzap20__Date_Time_End_Chat__c` for preenchido.
 
 ## Permissões que só você pode liberar
 
-O usuário que o aplicativo conectado usa para executar precisa conseguir chamar a API do pacote. Isso é concedido dentro da sua organização, e nem a Datago nem o pacote conseguem fazer por você.
+Com a org conectada pelo botão **Conectar com Salesforce**, não há permissão a liberar: o perfil **Administrador do sistema** de quem conectou já pode chamar a API do pacote.
 
-**A partir da versão 1.774.0 do pacote:** atribua ao usuário de execução o conjunto de permissões **Nitzap: Servidor**, que vem no pacote. Ele libera só o que o servidor do Nitzap chama na org (o fechamento do atendimento e os [avisos no celular](#nitzap/avisos-no-celular)) e serve para qualquer licença, inclusive a **Salesforce Integration**, que é o padrão recomendado pela Salesforce para integrações. O passo a passo com imagens está em [Conjunto de permissões Nitzap: Servidor](#nitzap/avisos-no-celular/3-conjunto-de-permissoes-nitzap-servidor).
+Com [app conectado próprio](#nitzap/connect_einstein_bot/alternativa-app-conectado-proprio), o usuário que o aplicativo usa para executar precisa conseguir chamar a API do pacote. Isso é concedido dentro da sua organização, e nem a Datago nem o pacote conseguem fazer por você.
+
+**A partir da versão 1.774.0 do pacote:** atribua ao usuário de execução o conjunto de permissões **Nitzap: Servidor**, que vem no pacote. Ele libera só o que o servidor do Nitzap chama na org (o fechamento do atendimento e os [avisos no celular](#nitzap/avisos-no-celular)) e serve para qualquer licença, inclusive a **Salesforce Integration**, que é o padrão recomendado pela Salesforce para integrações. O passo a passo com imagens está em [Conjunto de permissões Nitzap: Servidor](#nitzap/avisos-no-celular/conjunto-de-permissoes-nitzap-servidor).
 
 **Em versões anteriores:**
 
 - **Usuário de execução com licença Salesforce comum:** atribua a ele o conjunto de permissões **Nitzap 2.0**, que já vem no pacote.
 - **Usuário de execução com licença Salesforce Integration:** o conjunto **Nitzap 2.0** não pode ser atribuído a essa licença, porque inclui acesso a uma página Visualforce que a licença não aceita. A org recusa a atribuição com a mensagem "A licença do usuário não permite Acesso à página do Visualforce". Crie um conjunto de permissões próprio, por exemplo "Nitzap: Integração", com **apenas** o acesso à classe Apex **`NitzapServiceDeskRest`** do pacote, e atribua ao usuário. Nenhuma permissão de objeto, de campo ou licença adicional é necessária: o pacote grava o fechamento em contexto de sistema.
 
-Além disso, no aplicativo conectado, o escopo **"Gerenciar dados do usuário via APIs (api)"** precisa estar marcado. Sem ele o agente continua respondendo, mas o atendimento não é concluído no Salesforce.
+Além disso, no aplicativo conectado próprio, o escopo **"Gerenciar dados do usuário via APIs (api)"** precisa estar marcado. Sem ele o agente continua respondendo, mas o atendimento não é concluído no Salesforce.
 
 ## Como saber se está funcionando
 
@@ -186,9 +156,9 @@ Se a `Task` continuar aberta, a causa quase sempre é permissão. Em **Configura
 
 | Mensagem | O que fazer |
 |---|---|
-| `You do not have access to the Apex class named: NitzapServiceDeskRest` | Falta o conjunto de permissões com acesso à classe no usuário de execução |
+| `You do not have access to the Apex class named: NitzapServiceDeskRest` | Com a conexão pelo botão: quem conectou não é administrador. Clique em **Reconectar** e entre com um Administrador do sistema. Com app conectado próprio: falta o conjunto de permissões com acesso à classe no usuário de execução |
 | `INSUFFICIENT_ACCESS_ON_CROSS_REFERENCE_ENTITY` | Pacote desatualizado: atualize para a versão que grava o fechamento em contexto de sistema |
-| Nada acontece e o agente segue respondendo | Falta o escopo `api` no aplicativo conectado, ou as credenciais não estão salvas em Nitzap Config › Configurações › Credenciais Salesforce |
+| Nada acontece e o agente segue respondendo | O cartão **Credenciais Salesforce** não mostra **Conectado como** e não há app próprio salvo; ou, com app conectado próprio, falta o escopo `api` |
 
 # Dúvidas frequentes sobre os tempos
 
@@ -384,14 +354,65 @@ Observações:
 - A `Task` do atendimento **não é concluída** no Salesforce. Se havia um atendimento aberto, feche-o pelo Nitzap ou pelo `closeServiceDesk`.
 - O comando é para testes, mas não é restrito: qualquer contato que enviar `/restart-agent` reinicia o agente na própria conversa.
 
+# Alternativa: app conectado próprio
+
+Antes da versão 1.780.0, a conexão era feita com um aplicativo conectado criado pela própria empresa. Esse caminho continua funcionando para quem já o usa. Se a org for conectada pelo botão **Conectar com Salesforce**, a conexão tem prioridade e o app próprio deixa de ser usado.
+
+Crie um aplicativo cliente externo no Salesforce para a comunicação do Nitzap com a org:
+1. clique em Configurações
+2. Na busca rápida pesquise por "Gerenciador de aplicativo de cliente externo".
+3. Clique em "Novo aplicativo cliente externo"
+
+Na criação Habilite OAuth e selecione os escopos da imagem abaixo
+<img width="1253" height="607" alt="image" src="https://github.com/user-attachments/assets/73ed3b5b-3709-4142-bbef-062a4aa80871" />
+
+
+ou contato a Datago para consultoria personalizada.
+
+Entre os escopos, o **"Gerenciar dados do usuário via APIs (api)"** é obrigatório: além de falar com o agente, o Nitzap usa esse aplicativo para chamar a API do próprio pacote no Salesforce, por exemplo para concluir a tarefa de atendimento quando a mensagem por falta de resposta encerra a conversa. Sem esse escopo, o bot funciona, mas o atendimento fica aberto no Salesforce depois do aviso.
+
+Você deve habilitar o fluxo de credencias do cliente
+
+<img width="420" height="213" alt="image" src="https://github.com/user-attachments/assets/56824720-9165-4803-8bb4-a376175ee988" />
+
+Na parte de Segurança habilite: "Emitir tokens de acesso com base em Token da Web do JSON (JWT) para usuários nomeados".
+<img width="671" height="303" alt="image" src="https://github.com/user-attachments/assets/cbbe53aa-7082-4f24-ae19-9bff956696c6" />
+
+Clique em criar.
+
+Adicionalmente relaxe os IPS como abaixo (Apenas se sua organização permitir, caso contrário você pode liberar os IPS):
+<img width="1249" height="343" alt="image" src="https://github.com/user-attachments/assets/06f0c519-38a0-46a7-a2f9-e7aa6dd1fb1d" />
+Ou libere IPS do Nitzap
+178.156.203.218
+178.156.194.8
+178.156.205.98
+178.156.196.62
+178.156.193.203
+178.156.140.66
+
+Também deve adicionar o usuário que irá executar em Politicas OAuth
+<img width="673" height="506" alt="Screenshot 2026-08-27 at 09 30 55" src="https://github.com/user-attachments/assets/8257e3ff-d507-4a9f-9031-1b58cd79a642" />
+
+Esse usuário de execução precisa de permissão para chamar a API do pacote: é com ele que o Nitzap conclui as tarefas de atendimento. Qual conjunto de permissões atribuir está em [Permissões que só você pode liberar](#nitzap/connect_einstein_bot/permissoes-que-so-voce-pode-liberar).
+
+Se você ainda não configurou um usuário integração na sua organização consulte:
+
+https://help.salesforce.com/s/articleView?id=platform.integration_user.htm&type=5
+
+Ao criar vá em configurações e em Configurações do OAuth > Chave e segredo do consumidor
+<img width="653" height="707" alt="image" src="https://github.com/user-attachments/assets/3efd0146-974d-410a-8841-3287ede71355" />
+
+Copia as chaves e vá em Nitzap COnfig > Configurações
+<img width="678" height="159" alt="image" src="https://github.com/user-attachments/assets/e7b5b112-9652-4eb1-a31e-973f3bbb01d0" />
+
+Coloque em **Credenciais Salesforce**, em **Ou use um app conectado próprio**, e clique em Salvar Configurações
+<img width="567" height="519" alt="image" src="https://github.com/user-attachments/assets/a83f93fc-a7f3-48f7-b6ed-888ede2362d5" />
+
+Confira se em:
+"Configurações do OAuth e do OpenID Connect" 
+esteja habilitado:
+Permitir código de autorização e fluxo de credenciais
+
 Para quaisquer dúvidas entre em contato com a Datago +55 27 99997-0276
 
 - João
-
-
-
-
-
-
-
-

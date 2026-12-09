@@ -78,7 +78,7 @@ O passo a passo, aba por aba, e o uso na conversa estão em [Inteligência Artif
 
 Dados técnicos da ligação entre o Salesforce e o servidor do Nitzap. Normalmente são preenchidos na implantação e só mudam com orientação do suporte.
 
-![Configuração > Integração](images/config-integracao.png)
+![Configuração > Integração: Servidor Nitzap](images/config-integracao.png)
 
 | Nº | Campo | O que é |
 | :---: | --- | --- |
@@ -87,10 +87,60 @@ Dados técnicos da ligação entre o Salesforce e o servidor do Nitzap. Normalme
 | 3 | **Rotacionar App Key** | Gera uma App Key nova e **invalida a atual na hora**, depois de uma confirmação. Use só se a chave vazou ou a pedido do suporte. |
 | 4 | **Liberar conexão do Doctor** | Abre, por 15 minutos, o cadastro inicial do Doctor (o Nitzap fora do Salesforce) neste servidor. Nesse tempo, a App Key permite criar um usuário e torná-lo administrador uma única vez. |
 | 5 | **Conexões Autorizadas** | Quantas conexões a licença da empresa permite. Só leitura. |
-| 6 | **Consumer Key (Client ID)** | Do aplicativo conectado do Salesforce usado pelo bot, pelo agente (Agentforce) e pelos avisos no celular. |
-| 7 | **Consumer Secret** | O segredo desse aplicativo conectado. |
 
-Os campos 6 e 7 só são necessários para o bot, o agente ou os [avisos no celular](#nitzap/avisos-no-celular). O passo a passo para criar o aplicativo conectado e pegar as chaves está no [guia do Einstein Bot e Agentforce](#nitzap/connect_einstein_bot).
+#### Credenciais Salesforce
+
+O servidor do Nitzap também chama o Salesforce da empresa: para falar com o bot ou o agente (Einstein Bot ou Agentforce), para mandar os [avisos no celular](#nitzap/avisos-no-celular) e para concluir o atendimento quando a mensagem por falta de resposta encerra a conversa. Para isso, um administrador do Salesforce conecta a org ao Nitzap uma vez, com o próprio login. Não é preciso criar aplicativo conectado nem copiar chaves. Disponível a partir da versão **1.780.0** do pacote.
+
+![Credenciais Salesforce antes de conectar](images/config-credenciais-conectar.png)
+
+| Nº | O que é |
+| :---: | --- |
+| 1 | **Configuração.** |
+| 2 | **Integração.** |
+| 3 | O estado da conexão. **Não conectado** enquanto ninguém entrou. Quem já usa um app conectado próprio vê **Usando o app conectado próprio**. |
+| 4 | **Conectar com Salesforce:** abre o login do Salesforce numa janela. Entre com um usuário **Administrador do sistema** e clique em **Permitir**. A janela fecha sozinha e o cartão muda para **Conectado como**. Se o navegador bloquear a janela, use o link **Abrir a página de login** que aparece no cartão. |
+| 5 | **Ou use um app conectado próprio:** os campos **Consumer Key** e **Consumer Secret** de antes. Só para quem já configurou assim; veja [App conectado próprio](#nitzap/nitzap-config/app-conectado-proprio). |
+
+Na janela de login, o Salesforce pergunta se o app **Nitzap** pode acessar a org e lista o que ele pede. O aviso de segurança laranja no alto da tela é padrão do Salesforce para qualquer app.
+
+| O que o Salesforce mostra | Para que o Nitzap usa |
+| --- | --- |
+| Acessar o serviço do URL de identidade | Saber com qual conta a conexão foi feita, para mostrar em **Conectado como**. |
+| Acessar a Plataforma de API do Salesforce | Falar com o agente do Agentforce. |
+| Acessar serviços do chatbot | Falar com o agente do Agentforce e com o Einstein Bot. |
+| Gerenciar os dados do usuário por meio de APIs | Mandar os avisos no celular e concluir o atendimento encerrado por falta de resposta. |
+| Realizar solicitações a qualquer hora | Continuar conectado sem pedir o login de novo. |
+
+Depois de conectar:
+
+![Credenciais Salesforce conectadas](images/config-credenciais-conectado.png)
+
+| Nº | O que é |
+| :---: | --- |
+| 1 | **Conectado como**, a conta de quem conectou e desde quando. |
+| 2 | **Reconectar:** entra de novo, por exemplo quando o administrador que conectou sai da empresa. |
+| 3 | **Desconectar:** o Nitzap deixa de usar a conexão, depois de uma confirmação. Se houver app conectado próprio salvo embaixo, ele volta a ser usado. |
+| 4 | Os campos do app conectado próprio. Com a conexão feita, eles podem ficar em branco. |
+
+**Quem conecta:** um usuário com o perfil **Administrador do sistema**. O Nitzap age em nome dessa pessoa, com o acesso dela, e esse perfil já tem tudo o que o Nitzap usa: a API, os serviços do chatbot, a API do pacote e o envio de notificações. Não há conjunto de permissões para atribuir.
+
+**A conexão depende desse usuário.** Se ele for desativado, perder o perfil de administrador ou revogar o acesso do app Nitzap nas configurações pessoais, o bot, o agente e os avisos no celular param. Clique em **Reconectar** e entre com outro administrador.
+
+**Org que restringe IPs.** Se o perfil do administrador tiver **Intervalos de IP de login**, o Salesforce pode barrar o servidor do Nitzap. Em **Configuração**, pesquise **Gerenciador de aplicativo de cliente externo** na **Busca rápida**, abra o app **Nitzap**, vá na aba **Políticas**, clique em **Editar** e, em **Políticas de OAuth**, escolha **Relaxar restrições de IP** no **Relaxamento de IP**. Se a sua política de segurança não permitir, libere os IPs do Nitzap: 178.156.203.218, 178.156.194.8, 178.156.205.98, 178.156.196.62, 178.156.193.203 e 178.156.140.66.
+
+| Situação | O que fazer |
+| --- | --- |
+| Depois do login, o cartão mostra *"O app Nitzap não está instalado nesta org do Salesforce."* | O pacote da org é anterior à 1.780.0. Atualize o pacote do Nitzap e conecte de novo. |
+| O cartão mostra *"O acesso foi negado na tela de autorização do Salesforce."* | Alguém clicou em **Negar** na janela do Salesforce. Clique em **Conectar com Salesforce** de novo, entre com um administrador e clique em **Permitir**. |
+| O cartão fica em **Termine o login na janela que abriu** e nada acontece. | A janela de login foi fechada antes do fim. Clique em **Cancelar login** e conecte de novo. |
+| Estava conectado e o bot ou os avisos pararam. | Veja **A conexão depende desse usuário** e **Org que restringe IPs**, acima. |
+
+#### App conectado próprio
+
+Antes da versão 1.780.0, a empresa criava um aplicativo cliente externo no próprio Salesforce e copiava a **Consumer Key** e o **Consumer Secret** para esses campos. Quem já configurou assim não precisa mudar nada: o Nitzap continua usando esse app enquanto a org não for conectada pelo botão. Quando a conexão existe, ela tem prioridade.
+
+O passo a passo desse app (escopos, fluxo de credenciais do cliente, usuário de **Executar como** e o conjunto de permissões **Nitzap: Servidor**) está em [Se a empresa usa um app conectado próprio](#nitzap/avisos-no-celular/se-a-empresa-usa-um-app-conectado-proprio).
 
 ## Conexões
 

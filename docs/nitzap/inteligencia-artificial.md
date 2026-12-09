@@ -224,10 +224,10 @@ Conectores MCP ligam a IA a outros sistemas da empresa: o próprio Salesforce, u
 | Nº | O que é |
 | :---: | --- |
 | 1 | **Conectores.** |
-| 2 | **Novo conector:** abre o cadastro (veja abaixo). |
+| 2 | **Loja de conectores:** adiciona um conector pronto ou cadastra outro pelo endereço (veja abaixo). |
 | 3 | O nome e o endereço do conector. |
 | 4 | **Acesso:** **Sem login** ou **OAuth da empresa**. |
-| 5 | **Conexão:** **Disponível**, **Conectado como** (a conta usada) ou o aviso de que falta conectar. Com OAuth, aparece o botão **Conectar** até o administrador entrar com a conta da empresa. |
+| 5 | **Conexão:** **Disponível**, **Conectado** ou **Conectado como** (a conta usada). Enquanto o administrador não entra com a conta da empresa, ou quando a conexão cai, aparece o aviso e o botão **Conectar**. |
 | 6 | **Usado por:** os agentes que usam o conector. |
 | 7 | **Testar e ver as ferramentas:** lista o que o conector oferece. |
 | 8 | **Reconectar:** entra de novo com a conta da empresa. Use quando a conexão cair ou a senha mudar. |
@@ -236,7 +236,40 @@ Conectores MCP ligam a IA a outros sistemas da empresa: o próprio Salesforce, u
 
 Os botões 7 a 10 aparecem ao passar o mouse na linha.
 
-### Cadastrar um conector
+### Loja de conectores
+
+![Loja de conectores](images/ia-loja-conectores.png)
+
+| Nº | O que é |
+| :---: | --- |
+| 1 | **Buscar MCP:** filtra pelo nome ou pela descrição. |
+| 2 | As categorias: **Prontos da DataGo**, **Tarefas e projetos**, **Vendas e atendimento** e **Documentação**. |
+| 3 | **✓ Adicionado:** a empresa já tem esse conector. O botão continua valendo, para cadastrar outro do mesmo serviço, por exemplo com outra conta. |
+| 4 | **Sem credencial:** o conector usa um app da DataGo. Basta salvar e entrar com a conta da empresa, sem Client ID, secret nem URL de retorno. É o caso do **Salesforce** e do **Google Agenda**. |
+| 5 | **Login da conta:** o serviço pede login, e o Nitzap se registra sozinho nele quando você conecta. **Sem login:** servidor aberto, que não pede conta. |
+| 6 | **Outro servidor MCP:** cadastra qualquer servidor pelo endereço (veja [Cadastrar outro servidor](#nitzap/inteligencia-artificial/cadastrar-outro-servidor)). |
+
+Escolher um conector abre o cadastro já preenchido. Depois de **Salvar**, clique em **Conectar** na lista e entre com a conta da empresa.
+
+### Conector do Salesforce
+
+O conector do Salesforce dá à IA acesso aos registros da própria org: consultar, criar e atualizar.
+
+![Cadastro do conector do Salesforce](images/ia-conector-salesforce.png)
+
+| Nº | O que é |
+| :---: | --- |
+| 1 | **Nome:** pode trocar. |
+| 2 | **Endereço do servidor MCP:** já vem com o endereço da sua org. |
+| 3 | **Usa o app da DataGo:** o login passa pelo app **Nitzap MCP**, que vem no pacote a partir da versão **1.779.0**. Não é preciso criar app externo no Salesforce. |
+| 4 | **Ligado:** desligado, nenhum agente usa o conector. |
+| 5 | **Salvar.** Depois, clique em **Conectar** na lista, entre com a conta do Salesforce que a IA deve usar e clique em **Permitir**. |
+
+A IA trabalha com as permissões da conta que conectou: o que essa conta não vê ou não pode editar, a IA também não. Escolha uma conta com o acesso que os agentes devem ter, e ligue no agente só as ferramentas que ele precisa usar.
+
+### Cadastrar outro servidor
+
+Em **Outro servidor MCP**, na loja:
 
 ![Cadastro de um conector MCP](images/ia-conector-novo.png)
 
@@ -253,7 +286,7 @@ Os botões 7 a 10 aparecem ao passar o mouse na linha.
 | 9 | **Ligado** | Desligado, nenhum agente usa o conector. |
 | 10 | **Salvar** | Grava. Com OAuth, clique depois em **Conectar** na lista e entre com a conta da empresa. |
 
-**Conector do Salesforce:** o próprio Salesforce oferece servidores MCP. Para ligar, crie no Salesforce um app externo (External Client App) com a URL de retorno acima, os escopos `mcp_api` e `refresh_token`, PKCE e a opção de tokens de acesso JWT para usuários nomeados. A tela mostra essa dica quando o endereço é do Salesforce.
+**Salesforce com app próprio:** quem prefere usar um app externo (External Client App) próprio no lugar do app da DataGo cadastra o Salesforce por aqui. No app, use a URL de retorno acima, os escopos `mcp_api` e `refresh_token`, PKCE e a opção de tokens de acesso JWT para usuários nomeados. A tela mostra essa dica quando o endereço é do Salesforce.
 
 ## Na conversa: o Nitzap Bot
 
@@ -344,5 +377,6 @@ Os MCPs da empresa continuam com o administrador, na aba [Conectores](#nitzap/in
 | A IA responde com erro de chave ou de cota. | A conta do provedor ficou sem crédito ou a chave foi revogada. Confira no site do provedor e, se trocar a chave, edite-a na aba **Chaves**. |
 | A IA não leu um PDF ou uma imagem. | Alguns modelos não leem PDF ou imagem. Use um modelo que leia (os da Anthropic, OpenAI e Google Gemini leem) e peça de novo, de preferência numa **Nova conversa**. |
 | A IA não segue uma regra da empresa. | Escreva a regra numa instrução da biblioteca, com um **Consultar quando** claro, e ligue a instrução ao agente. Regras que valem sempre vão em **Instruções gerais**. |
-| O conector mostra que falta conectar ou a IA diz que a credencial foi recusada. | Clique em **Reconectar** na aba **Conectores** e entre com a conta da empresa. No Salesforce, confira o app externo (escopos, PKCE e tokens JWT para usuários nomeados). |
+| O conector mostra que falta conectar ou a IA diz que a credencial foi recusada. | Clique em **Reconectar** na aba **Conectores** e entre com a conta da empresa. |
+| O login do conector do Salesforce termina com o aviso de que o app OAuth não está instalado na org. | O pacote da org é anterior à 1.779.0. Atualize o pacote do Nitzap e conecte de novo. Com app externo próprio, confira os escopos, o PKCE e os tokens JWT para usuários nomeados. |
 | Um vendedor não vê um conector na aba MCP. | O conector precisa estar ligado ao agente do Chat ou do Copiloto que vale para a função dele, no cadastro do agente. |
