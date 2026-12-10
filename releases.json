@@ -1,5 +1,13 @@
 [
   {
+    "id": 476650623,
+    "tag_name": "v1.784.0",
+    "name": "1.784.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001IA3ZIAW)\n\n## Nitzap Bot no Omni\nNovo robô no topo do Omni, ao lado de Chamadas: um chat para perguntas fora de uma conversa, como \"Quantas oportunidades vencem hoje?\", \"Quais vendedores venderam hoje?\", \"Quem mais mandou mensagem hoje?\" ou \"Qual o tempo médio de resposta da equipe nesta semana?\". Ele responde sempre com o acesso de quem pergunta: conversas, mensagens enviadas e tempo de resposta só das conexões que a pessoa alcança e, no Salesforce, só o que ela enxerga, pelo conector Salesforce dela em Meus MCPs. Só consulta: não envia mensagem nem altera atendimentos ou registros. As conversas com o robô ficam no histórico.\n\nPara ligar, em Configuração › Inteligência Artificial › Agentes por função, escolha o agente do novo uso \"Chat geral (Omni)\", para a empresa ou por função. O robô só aparece para quem tem agente nesse uso. O uso \"Chat\" passa a se chamar \"Chat da conversa\". Precisa do servidor atualizado.\n\n## MCPs separados por origem\nNa aba MCP da conversa e no chat geral, os MCPs aparecem em duas partes: \"Do agente\", escolhidos pelo administrador e sempre ligados, e \"Seus\", que entram com a sua conta e você liga ou desliga em cada conversa. No chat geral, o botão MCPs mostra o que a IA usa ali.\n\n## Melhorias\n**Copiloto mais compacto.** Piloto automático e Sugestões ocupam uma linha só cada, sobrando mais espaço em telas pequenas.\n",
+    "published_at": "2026-12-10T14:28:26Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.784.0"
+  },
+  {
     "id": 475737920,
     "tag_name": "v1.783.0",
     "name": "1.783.0",
