@@ -1,5 +1,13 @@
 [
   {
+    "id": 477027536,
+    "tag_name": "v1.785.0",
+    "name": "1.785.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001IdLhIAK)\n\n## Imagem e PDF na pergunta ao Nitzap Bot\nNo chat do Nitzap Bot da conversa e no chat geral do Omni, arraste ou cole (Ctrl+V) uma imagem ou um PDF na caixa de pergunta: as miniaturas aparecem acima da caixa, com um X para tirar, e vão junto com a pergunta. Dá para mandar um print e perguntar o que ele mostra, por exemplo. Até 4 anexos por pergunta; imagem grande é reduzida antes de enviar e o PDF vai até 4 MB.\n\n## Link de agenda para a IA oferecer\nEm Preferências do Omni, o campo \"Meu link de agenda\" guarda a página em que o cliente marca horário com você (Google Agenda, Calendly e outros). Quando o assunto for marcar reunião, visita ou conversa, a IA oferece esse link no Chat e nas sugestões do Copiloto. Precisa do servidor atualizado.\n\n## Iniciar conversa com número novo\nEm Nova conversa, ao digitar um número aparece um cartão fixo no topo com o número formatado: um clique (ou Enter) abre a conversa, mesmo com milhares de contatos salvos. Ao lado da busca fica o país do número, com a bandeira (\"BR +55\"). Clicando nele, abre a lista com todos os países do mundo e uma busca por código (55, 351...) ou nome; um código que não está na lista também pode ser usado. O Brasil vem por padrão, e um número digitado com + já mostra o país certo. Número sem DDD avisa o que falta. A busca acha o contato pelo número com ou sem pontuação e com ou sem o 9, mostra \"Buscando contatos...\" enquanto procura e avisa quando não encontra. A lista ganhou iniciais, nome e número formatado.\n\n## Melhorias\n**Copiloto ainda mais compacto.** Os cards de Piloto automático e Sugestões ficaram mais baixos, sobrando mais espaço para as sugestões em telas pequenas.\n\n**\"Pedir aprovação\" no lugar de \"Aprovar\".** Nas ferramentas do agente, as opções agora são \"Permitir\" e \"Pedir aprovação\", deixando claro que a IA pede sua aprovação antes de agir.\n\n## Correções\n**Emoji no campo de digitar.** Escolher um emoji no seletor da conversa não colocava nada no campo; agora ele entra onde está o cursor.\n\n**nome_cliente no Nitzap Web.** Ao enviar um template pelo Nitzap Web ou pelo Omni, a variável nome_cliente ficava vazia; agora ela vem com o primeiro nome do contato que aparece no topo da conversa, como já acontecia na página do registro. Os valores digitados nos templates da Meta também deixam de passar de uma conversa para outra.",
+    "published_at": "2026-12-10T20:03:33Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.785.0"
+  },
+  {
     "id": 476650623,
     "tag_name": "v1.784.0",
     "name": "1.784.0",
