@@ -1,5 +1,13 @@
 [
   {
+    "id": 478502974,
+    "tag_name": "v1.788.0",
+    "name": "1.788.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001JIn3IAG)\n\n## Melhorias\n**Sussurrar a resposta do Nitzap Bot.** No chat do Nitzap Bot dentro da conversa, a resposta ganhou o botão Sussurrar, ao lado de Usar, Enviar agora e Copiar. A resposta entra na conversa como nota interna, assinada com o seu nome: a equipe vê e o cliente não recebe. Serve, por exemplo, para deixar o resumo do que já foi combinado para quem for atender depois.\n\n**Nitzap Bot onde você preferir.** Quando o Nitzap Bot aparece ao lado da conversa (Nitzap Web, Omni expandido e conversa aberta em janela), arraste o cabeçalho \"Nitzap Bot\" para levá-lo à direita, à esquerda, em cima ou embaixo do chat. Enquanto arrasta, uma moldura mostra onde ele vai ficar. A escolha fica salva para você e vale em todas essas telas.\n\n## Correções\n**Cursor no campo de mensagem ao trocar de conversa.** Ao clicar numa pessoa na lista do Nitzap, o cursor só ia para \"Escreva uma mensagem\" na primeira vez; ao voltar para uma conversa já aberta, ficava na aba. Agora vai para o campo em todas as trocas, e a conversa já aberta também passa para a conexão de onde ela veio na lista.\n",
+    "published_at": "2026-12-11T17:26:34Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.788.0"
+  },
+  {
     "id": 478283786,
     "tag_name": "v1.787.0",
     "name": "1.787.0",
