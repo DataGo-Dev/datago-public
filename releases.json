@@ -1,5 +1,13 @@
 [
   {
+    "id": 478283786,
+    "tag_name": "v1.787.0",
+    "name": "1.787.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001IzZ7IAK)\n\nTraz tudo da 1.786.0: conversas com muitos áudios abrindo mais rápido, chat mais leve, template em tela cheia no celular e o mapa de volta nas mensagens de localização.\n\n## Correções\n**Atualização volta a instalar em orgs antigas.** A 1.786.0 não instalava em orgs que usam o Nitzap há mais tempo, com o erro \"Nome duplicado\" citando o componente google. Esta versão instala normalmente nessas orgs, sem precisar apagar nada.\n",
+    "published_at": "2026-12-11T14:17:32Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.787.0"
+  },
+  {
     "id": 478122117,
     "tag_name": "v1.786.0",
     "name": "1.786.0",
