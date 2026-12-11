@@ -1,5 +1,13 @@
 [
   {
+    "id": 478122117,
+    "tag_name": "v1.786.0",
+    "name": "1.786.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001IvnFIAS)\n\n## Melhorias\n**Conversas com muitos áudios abrem mais rápido.** Em computadores mais simples, abrir uma conversa cheia de áudios chegava a travar a tela por vários segundos. Agora a onda de cada áudio é calculada de um jeito bem mais leve e só quando o balão aparece na tela; enquanto carrega, uma linha clara ocupa o lugar da onda. Nos nossos testes, uma conversa com muitos áudios passou de 25 para 4 segundos até ficar pronta.\n\n**Chat mais leve no geral.** O menu de opções de cada mensagem e o seletor de emojis só são montados quando você os abre, e a conversa já abre na última mensagem, sem rolar por todo o histórico.\n\n**Template mais fácil de preencher no celular.** No app do Salesforce, a janela de template abria pequena e, com o teclado aberto, sobrava só uma linha para digitar. Agora ela ocupa a tela toda no celular e, enquanto você digita, esconde os textos de apoio para dar mais espaço ao campo. No computador nada muda.\n\n## Correções\n**Localização volta a mostrar o mapa.** Mensagem de localização aparecia como um quadro cinza escrito \"Este conteúdo está bloqueado\" em toda org instalada pelo pacote novo, porque a liberação do Google Maps tinha ficado de fora. Ela volta ao pacote, valendo só para exibir o mapa. O balão ganha também o link \"Abrir no Google Maps\", que abre o ponto exato numa aba nova.\n\nPara corrigir já, sem atualizar o pacote: em Configuração › URLs confiáveis, crie `https://www.google.com` com a diretiva **frame-src** marcada.\n",
+    "published_at": "2026-12-11T13:34:35Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.786.0"
+  },
+  {
     "id": 477027536,
     "tag_name": "v1.785.0",
     "name": "1.785.0",
