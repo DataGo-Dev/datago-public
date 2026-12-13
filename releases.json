@@ -1,5 +1,13 @@
 [
   {
+    "id": 480396403,
+    "tag_name": "v1.789.0",
+    "name": "1.789.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001KPOHIA4)\n\n## Pasta Empresa nas instruções da IA\nA aba Instruções, em Configuração > Inteligência Artificial, ganhou a pasta fixa **Empresa**. Escreva nela o que vale para a empresa toda, como horário, endereço, produtos, entrega, troca e pagamento, e todos os agentes passam a ler, inclusive os que você criar depois. Não é preciso ligar no cadastro de cada agente nem publicar de novo quando o texto mudar.\n\nEm cada instrução você escolhe a leitura: **Quando precisar**, em que a IA lê o texto só quando a conversa toca no assunto, ou **Sempre**, para o que é curto e vale em toda conversa. Os links escritos nessas instruções também podem ser enviados ao cliente pela IA. As sugestões de escrita e a tradução não usam a pasta.\n\n## Melhorias\n**Nitzap Bot em uma janela solta.** Na página do registro, onde o Nitzap Bot abre por cima da conversa, o cabeçalho dele ganhou o botão Soltar em uma janela. O bot sai de cima do chat e vira uma janelinha: arraste pelo cabeçalho para onde quiser e puxe o canto para mudar o tamanho. Assim dá para ler a conversa, o registro e o bot ao mesmo tempo. O botão Prender na conversa devolve o bot ao lugar de antes.\n\n**Chat do Nitzap Bot mais enxuto.** O atalho Humor saiu do chat do bot; o humor do cliente continua aparecendo na aba Copiloto. O botão Sussurrar da resposta agora é amarelo, igual ao do campo de mensagem, para não confundir com Enviar agora.\n\n**Passar de uma mídia para outra sem fechar.** Em Mídias, dentro da conversa, a foto ou o vídeo aberto ganhou setas para ir à próxima ou voltar à anterior. As setas do teclado também funcionam. Quando um arquivo não está mais disponível, aparece um aviso e dá para seguir para o próximo.\n\n**Mais serviços do Google na Loja de conectores.** Além do Google Agenda, a loja agora tem Gmail, Google Drive, Documentos, Planilhas, Apresentações e Tarefas. É só adicionar e entrar com a conta do Google, sem cadastrar credencial. No Gmail, o Nitzap Bot busca, lê e organiza os e-mails e deixa rascunhos prontos; o envio continua com você.",
+    "published_at": "2026-12-13T14:42:49Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.789.0"
+  },
+  {
     "id": 478502974,
     "tag_name": "v1.788.0",
     "name": "1.788.0",
