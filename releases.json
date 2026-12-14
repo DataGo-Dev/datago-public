@@ -1,5 +1,13 @@
 [
   {
+    "id": 481551577,
+    "tag_name": "v1.790.0",
+    "name": "1.790.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001KS61IAG)\n\n## Correções\n**Foto volta a abrir ao clicar.** Na versão 1.789.0, clicar numa foto da conversa, numa foto citada ou na foto de perfil do contato não abria nada. Agora a foto abre normalmente, com zoom e download. Quem está na 1.789.0 deve atualizar.\n",
+    "published_at": "2026-12-14T12:02:11Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.790.0"
+  },
+  {
     "id": 480396403,
     "tag_name": "v1.789.0",
     "name": "1.789.0",
