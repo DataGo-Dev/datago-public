@@ -1,5 +1,13 @@
 [
   {
+    "id": 483230328,
+    "tag_name": "v1.792.0",
+    "name": "1.792.0",
+    "body": "📦 [Instalar Pacote](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tN5000001MkEvIAK)\n\n## Melhorias\n\n**Menu da mensagem não fica mais atrás do Nitzap Bot.** Com o painel do Nitzap Bot aberto ao lado da conversa, o menu de opções de uma mensagem enviada (Responder, Encaminhar, Copiar...) abria por baixo do painel e não dava para clicar. Agora ele abre para dentro da conversa.\n\n**Nomes nas colunas De e Para da aba Eventos.** Em Logs > Eventos, além do número aparece o nome da conexão e, quando o contato está cadastrado no Salesforce, o nome do registro. A exportação traz o nome e o número de cada lado em colunas separadas.\n\n**Exportar Excel do painel do gestor segue o filtro da aba Ao vivo.** A planilha Ao vivo passa a trazer só o que o botão rápido da aba mostra (Cliente esperando, Sem atendimento, Na fila...) e na mesma ordem da tela, e o Resumo diz qual filtro valeu. As demais planilhas já seguiam o período, o agente ou fila, a conexão, o status e a busca.\n\n## Correções\n\n**Ligação não fica mais muda com o microfone bloqueado.** Pelo QR Code e pela coexistência, a chamada começava antes de pedir o microfone e, se ele estivesse bloqueado, seguia sem som dos dois lados. Agora o Nitzap pede o microfone antes de ligar ou atender, não completa a chamada sem ele e encerra a ligação se o áudio não abrir, com o aviso em português.",
+    "published_at": "2026-12-15T16:53:55Z",
+    "html_url": "https://github.com/DataGo-Dev/datago-public/releases/tag/v1.792.0"
+  },
+  {
     "id": 481722410,
     "tag_name": "v1.791.0",
     "name": "1.791.0",
